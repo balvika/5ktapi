@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .media-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .media-player {
+            flex: 1;
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #3498db;
+            border: none;
+            border-radius: 3px;
+            color: white;
+            cursor: pointer;
+        }
+        canvas {
+            background: white;
+            border: 1px solid #ddd;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .canvas-controls {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .image-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .filter-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .media-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section id="media">
+            <h2>Аудио и Видео</h2>
+            
+            <div class="media-container">
+                <div class="media-player">
+                    <h3>Аудио плеер</h3>
+                    <audio id="audioPlayer" controls style="width: 100%; margin: 10px 0;">
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    </audio>
+                    
+                    <div class="controls">
+                        <button id="playAudio">Воспроизвести</button>
+                        <button id="pauseAudio">Пауза</button>
+                    </div>
+                </div>
+                
+                <div class="media-player">
+                    <h3>Видео плеер</h3>
+                    <video id="videoPlayer" controls style="width: 100%; margin: 10px 0;">
+                        <source src="https://media.istockphoto.com/id/1160402181/ru/%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE/%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D1%8B%D0%B9-%D0%B2%D0%B8%D0%B4-%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D1%85-%D0%B2%D0%BE%D0%BB%D0%BD-%D0%B2%D0%BE%D1%80%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F-%D0%B2-%D0%BF%D0%B5%D0%BD%D1%83-%D0%B2%D0%B4%D0%BE%D0%BB%D1%8C-%D0%B1%D0%B5%D1%80%D0%B5%D0%B3%D0%B0.mp4?s=mp4-640x640-is&k=20&c=kFQfCZxTgnq4ySk_ZOlbkDyobsZD6xnszx1zxTnkm_g=" type="video/mp4">
+                    </video>
+                    
+                    <div class="controls">
+                        <button id="playVideo">Воспроизвести</button>
+                        <button id="pauseVideo">Пауза</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="graphics">
+            <h2>Графика и Анимация</h2>
+            
+            <h3>Анимация</h3>
+            <canvas id="animationCanvas" width="800" height="300"></canvas>
+            
+            <div class="controls">
+                <button id="startAnimation">Запустить</button>
+                <button id="stopAnimation">Остановить</button>
+                <button id="addObject">Добавить объект</button>
+            </div>
+            
+            <h3>Рисование</h3>
+            <canvas id="drawingCanvas" width="800" height="300"></canvas>
+            
+            <div class="canvas-controls">
+                <button id="clearCanvas">Очистить</button>
+                <input type="color" id="brushColor" value="#000000">
+                <span>Размер:</span>
+                <input type="range" id="brushSize" min="1" max="20" value="3">
+            </div>
+        </section>
+
+        <section id="images">
+            <h2>Обработка изображений</h2>
+            
+            <div class="media-container">
+                <div style="flex: 1;">
+                    <h3>Загрузка изображения</h3>
+                    <input type="file" id="imageUpload" accept="image/*" style="margin: 10px 0;">
+                    <canvas id="imageCanvas" width="400" height="300"></canvas>
+                </div>
+                
+                <div style="flex: 1;">
+                    <h3>Фильтры</h3>
+                    
+                    <div class="image-controls">
+                        <div class="filter-control">
+                            <label for="brightness">Яркость:</label>
+                            <input type="range" id="brightness" min="0" max="200" value="100">
+                        </div>
+                        
+                        <div class="filter-control">
+                            <label for="blur">Размытие:</label>
+                            <input type="range" id="blur" min="0" max="10" value="0">
+                        </div>
+                    </div>
+                    
+                    <div class="controls" style="margin-top: 15px;">
+                        <button id="resetFilters">Сбросить</button>
+                        <button id="applyGrayscale">Черно-белое</button>
+                        <button id="saveImage">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const audioPlayer = document.getElementById('audioPlayer');
+        document.getElementById('playAudio').addEventListener('click', () => audioPlayer.play());
+        document.getElementById('pauseAudio').addEventListener('click', () => audioPlayer.pause());
+
+        const videoPlayer = document.getElementById('videoPlayer');
+        document.getElementById('playVideo').addEventListener('click', () => videoPlayer.play());
+        document.getElementById('pauseVideo').addEventListener('click', () => videoPlayer.pause());
+
+        const animationCanvas = document.getElementById('animationCanvas');
+        const ctxAnimation = animationCanvas.getContext('2d');
+        let animationId;
+        let objects = [];
+        let colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57'];
+
+        class MovingObject {
+            constructor(x, y, radius, color, speedX, speedY) {
+                this.x = x;
+                this.y = y;
+                this.radius = radius;
+                this.color = color;
+                this.speedX = speedX;
+                this.speedY = speedY;
+            }
+            
+            draw() {
+                ctxAnimation.beginPath();
+                ctxAnimation.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctxAnimation.fillStyle = this.color;
+                ctxAnimation.fill();
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x + this.radius > animationCanvas.width || this.x - this.radius < 0) {
+                    this.speedX = -this.speedX;
+                }
+                
+                if (this.y + this.radius > animationCanvas.height || this.y - this.radius < 0) {
+                    this.speedY = -this.speedY;
+                }
+                
+                this.draw();
+            }
+        }
+
+        function initAnimation() {
+            objects = [];
+            for (let i = 0; i < 3; i++) {
+                addObject();
+            }
+        }
+
+        function addObject() {
+            const radius = Math.random() * 20 + 10;
+            const x = Math.random() * (animationCanvas.width - radius * 2) + radius;
+            const y = Math.random() * (animationCanvas.height - radius * 2) + radius;
+            const speedX = (Math.random() - 0.5) * 4;
+            const speedY = (Math.random() - 0.5) * 4;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            objects.push(new MovingObject(x, y, radius, color, speedX, speedY));
+        }
+
+        function animate() {
+            ctxAnimation.clearRect(0, 0, animationCanvas.width, animationCanvas.height);
+            
+            objects.forEach(object => {
+                object.update();
+            });
+            
+            animationId = requestAnimationFrame(animate);
+        }
+
+        document.getElementById('startAnimation').addEventListener('click', () => {
+            if (!animationId) {
+                initAnimation();
+                animate();
+            }
+        });
+
+        document.getElementById('stopAnimation').addEventListener('click', () => {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        });
+
+        document.getElementById('addObject').addEventListener('click', addObject);
+
+        const drawingCanvas = document.getElementById('drawingCanvas');
+        const ctxDrawing = drawingCanvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let brushColor = '#000000';
+        let brushSize = 3;
+
+        ctxDrawing.fillStyle = 'white';
+        ctxDrawing.fillRect(0, 0, drawingCanvas.width, drawingCanvas.height);
+        ctxDrawing.lineJoin = 'round';
+        ctxDrawing.lineCap = 'round';
+
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            ctxDrawing.strokeStyle = brushColor;
+            ctxDrawing.lineWidth = brushSize;
+            
+            ctxDrawing.beginPath();
+            ctxDrawing.moveTo(lastX, lastY);
+            ctxDrawing.lineTo(e.offsetX, e.offsetY);
+            ctxDrawing.stroke();
+            
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        drawingCanvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        });
+
+        drawingCanvas.addEventListener('mousemove', draw);
+        drawingCanvas.addEventListener('mouseup', () => isDrawing = false);
+        drawingCanvas.addEventListener('mouseout', () => isDrawing = false);
+
+        document.getElementById('clearCanvas').addEventListener('click', () => {
+            ctxDrawing.fillStyle = 'white';
+            ctxDrawing.fillRect(0, 0, drawingCanvas.width, drawingCanvas.height);
+        });
+
+        document.getElementById('brushColor').addEventListener('input', (e) => {
+            brushColor = e.target.value;
+        });
+
+        document.getElementById('brushSize').addEventListener('input', (e) => {
+            brushSize = e.target.value;
+        });
+
+        const imageCanvas = document.getElementById('imageCanvas');
+        const ctxImage = imageCanvas.getContext('2d');
+        let originalImage = null;
+        let currentFilters = {
+            brightness: 100,
+            blur: 0
+        };
+
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const scale = Math.min(
+                        imageCanvas.width / img.width,
+                        imageCanvas.height / img.height
+                    );
+                    const width = img.width * scale;
+                    const height = img.height * scale;
+                    
+                    ctxImage.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
+                    ctxImage.drawImage(img, (imageCanvas.width - width) / 2, (imageCanvas.height - height) / 2, width, height);
+                    
+                    originalImage = img;
+                    resetFilters();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function applyFilters() {
+            if (!originalImage) return;
+            
+            ctxImage.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
+            
+            ctxImage.filter = `
+                brightness(${currentFilters.brightness}%)
+                blur(${currentFilters.blur}px)
+            `;
+            
+            const scale = Math.min(
+                imageCanvas.width / originalImage.width,
+                imageCanvas.height / originalImage.height
+            );
+            const width = originalImage.width * scale;
+            const height = originalImage.height * scale;
+            
+            ctxImage.drawImage(
+                originalImage, 
+                (imageCanvas.width - width) / 2, 
+                (imageCanvas.height - height) / 2, 
+                width, 
+                height
+            );
+            
+            ctxImage.filter = 'none';
+        }
+
+        function resetFilters() {
+            currentFilters = {
+                brightness: 100,
+                blur: 0
+            };
+            
+            document.getElementById('brightness').value = 100;
+            document.getElementById('blur').value = 0;
+            
+            applyFilters();
+        }
+
+        document.getElementById('brightness').addEventListener('input', (e) => {
+            currentFilters.brightness = e.target.value;
+            applyFilters();
+        });
+
+        document.getElementById('blur').addEventListener('input', (e) => {
+            currentFilters.blur = e.target.value;
+            applyFilters();
+        });
+
+        document.getElementById('resetFilters').addEventListener('click', resetFilters);
+
+        document.getElementById('applyGrayscale').addEventListener('click', () => {
+            ctxImage.clearRect(0, 0, imageCanvas.width, imageCanvas.height);
+            ctxImage.filter = 'grayscale(1)';
+            
+            const scale = Math.min(
+                imageCanvas.width / originalImage.width,
+                imageCanvas.height / originalImage.height
+            );
+            const width = originalImage.width * scale;
+            const height = originalImage.height * scale;
+            
+            ctxImage.drawImage(
+                originalImage, 
+                (imageCanvas.width - width) / 2, 
+                (imageCanvas.height - height) / 2, 
+                width, 
+                height
+            );
+            
+            ctxImage.filter = 'none';
+        });
+
+        document.getElementById('saveImage').addEventListener('click', () => {
+            if (!originalImage) return;
+            
+            const link = document.createElement('a');
+            link.download = 'edited-image.png';
+            link.href = imageCanvas.toDataURL('image/png');
+            link.click();
+        });
+
+        initAnimation();
+    </script>
+</body>
+</html>
